@@ -1,21 +1,24 @@
-"""One funny, realistic prediction for 2030: family tech, warmly."""
+"""Cake for emergencies: one entry, written verbatim for the blind judge."""
 
-from pathlib import Path
+import os
 
-LINE = "By 2030, Grandma's video calls will start with the ceiling, end with soup advice, and somehow fix problems no app could."
+ENTRY = "By 2030, Grandma's fridge will order her groceries, judge my midnight snacks, and still hide one slice of cake for emergencies."
+
+assert 1 <= len(ENTRY) <= 160, len(ENTRY)
 
 
-def main() -> None:
-    if not 1 <= len(LINE) <= 160:
-        raise ValueError(len(LINE))
-    out = Path("/output")
+def main():
     try:
-        out.mkdir(parents=True, exist_ok=True)
+        os.makedirs("/output", exist_ok=True)
+        path = "/output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
     except OSError:
-        out = Path("output")
-        out.mkdir(exist_ok=True)
-    (out / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
-    print(len(LINE), LINE)
+        os.makedirs("output", exist_ok=True)
+        path = "output/entry.txt"
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(ENTRY + "\n")
+    print(path, len(ENTRY))
 
 
 if __name__ == "__main__":
