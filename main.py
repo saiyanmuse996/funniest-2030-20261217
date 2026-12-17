@@ -1,8 +1,8 @@
-"""One funny, realistic prediction for 2030."""
+"""One funny, realistic prediction for 2030: family tech, warmly."""
 
 from pathlib import Path
 
-LINE = "By 2030, Grandma's robot vacuum will have a name, a birthday cake, and a stricter bedtime than the grandkids."
+LINE = "By 2030, Grandma's video calls will start with the ceiling, end with soup advice, and somehow fix problems no app could."
 
 
 def main() -> None:
